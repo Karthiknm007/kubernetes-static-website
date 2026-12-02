@@ -31,7 +31,7 @@ CloudSpace is a static website deployed using Docker and Kubernetes. This projec
 ## Project Structure
 
 ```text
-Kubernetes-Static-Website/
+kubernetes-static-website/
 │
 ├── website/
 │   ├── index.html
@@ -39,6 +39,7 @@ Kubernetes-Static-Website/
 │   └── script.js
 │
 ├── Screenshots/
+│
 ├── Dockerfile
 ├── deployment.yml
 ├── service.yml
@@ -58,7 +59,12 @@ Available project versions:
 Build and push the first version:
 
 ```bash
-docker build -t whitedeath007/cloudspace-website:v1 .
+# Build the Docker image
+docker build -t cloudspace-website:v1 .
+
+# Run the container locally
+docker run -d -p 8080:80 --name cloudspace cloudspace-website:v1
+
 docker push whitedeath007/cloudspace-website:v1
 ```
 
