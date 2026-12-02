@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-deployment
+  namespace: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudspace-website
+  template:
+    metadata:
+      labels:
+        app: cloudspace-website
+    spec:
+      containers:
+        - name: cloudspace-container
+          image: whitedeath007/cloudspace-website:v1
+          ports:
+            - containerPort: 80
